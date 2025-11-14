@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE NOIR - Ultra Premium Timepieces</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Ultra Premium Preloader -->
+    <div class="preloader">
+        <div class="preloader-inner">
+            <div class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 200 200">
+                    <circle class="logo-circle" cx="100" cy="100" r="80" />
+                    <circle class="logo-circle-inner" cx="100" cy="100" r="60" />
+                    <line class="logo-hand-1" x1="100" y1="100" x2="100" y2="50" stroke="#d4af37" stroke-width="2"/>
+                    <line class="logo-hand-2" x1="100" y1="100" x2="130" y2="100" stroke="#d4af37" stroke-width="3"/>
+                </svg>
+                <h1 class="preloader-text">LUXE NOIR</h1>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <p class="loader-percentage">0%</p>
+        </div>
+    </div>
+
+    <!-- Cursor Follower -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">LUXE NOIR</div>
+            <div class="nav-menu">
+                <a href="#" class="nav-item">Collection</a>
+                <a href="#" class="nav-item">Heritage</a>
+                <a href="#" class="nav-item">Atelier</a>
+                <a href="#" class="nav-item">Contact</a>
+            </div>
+            <div class="nav-cta">Boutique</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Watch -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-top">
+                <span class="hero-label">EST. 1889</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-word">TIMELESS</span>
+                <span class="title-word">ELEGANCE</span>
+            </h1>
+            <p class="hero-description">Where precision meets prestige</p>
+        </div>
+        
+        <!-- 3D Rotating Watch -->
+        <div class="watch-3d-container">
+            <div class="watch-3d">
+                <div class="watch-face"></div>
+                <div class="watch-glow"></div>
+                <div class="particles"></div>
+            </div>
+        </div>
+
+        <div class="scroll-down">
+            <span>Discover</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Luxury Statement Section -->
+    <section class="statement-section">
+        <div class="statement-content">
+            <h2 class="statement-title">Craftsmanship Beyond Time</h2>
+            <p class="statement-text">Each masterpiece is meticulously handcrafted by our master artisans, combining 134 years of Swiss heritage with cutting-edge innovation. Every detail, every second, perfected to eternity.</p>
+        </div>
+    </section>
+
+    <!-- Horizontal Products Showcase -->
+    <section class="products-horizontal">
+        <div class="products-wrapper">
+            
+            <!-- Product 1 - NOIR ECLIPSE -->
+            <div class="product-slide" data-color="#d4af37">
+                <div class="product-content">
+                    <div class="product-number">01</div>
+                    <h3 class="product-name">NOIR ECLIPSE</h3>
+                    <p class="product-desc">Automatic Tourbillon · 18K Black Gold · 48HR Power Reserve</p>
+                    <div class="product-price">$185,000</div>
+                    <button class="product-btn">Inquire Now</button>
+                </div>
+                <div class="product-image">
+                    <div class="watch-container">
+                        <div class="watch-bg-glow gold-glow"></div>
+                        <div class="watch-particles"></div>
+                        <svg class="watch-svg" viewBox="0 0 400 400">
+                            <!-- Outer Ring with Animation -->
+                            <circle class="watch-outer-ring" cx="200" cy="200" r="160" fill="none" stroke="url(#goldGradient)" stroke-width="2" opacity="0.3"/>
+                            
+                            <!-- Rotating Bezel -->
+                            <g class="rotating-bezel">
+                                <circle cx="200" cy="200" r="150" fill="url(#blackGold)" stroke="#d4af37" stroke-width="3"/>
+                                <!-- Bezel Markers -->
+                                <circle cx="200" cy="50" r="4" fill="#d4af37"/>
+                                <circle cx="350" cy="200" r="4" fill="#d4af37"/>
+                                <circle cx="200" cy="350" r="4" fill="#d4af37"/>
+                                <circle cx="50" cy="200" r="4" fill="#d4af37"/>
+                            </g>
+                            
+                            <!-- Inner Bezel with Glow -->
+                            <circle class="inner-glow" cx="200" cy="200" r="140" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.5"/>
+                            
+                            <!-- Dial -->
+                            <circle cx="200" cy="200" r="120" fill="#0a0a0a"/>
+                            
+                            <!-- Guilloché Pattern -->
+                            <g class="guilloche" opacity="0.3">
+                                <circle cx="200" cy="200" r="110" fill="none" stroke="#d4af37" stroke-width="0.5"/>
+                                <circle cx="200" cy="200" r="100" fill="none" stroke="#d4af37" stroke-width="0.5"/>
+                                <circle cx="200" cy="200" r="90" fill="none" stroke="#d4af37" stroke-width="0.5"/>
+                            </g>
+                            
+                            <!-- Hour Markers with Luminous Effect -->
+                            <g class="hour-markers">
+                                <rect x="195" y="90" width="10" height="20" fill="#d4af37" rx="2"/>
+                                <rect x="195" y="290" width="10" height="20" fill="#d4af37" rx="2"/>
+                                <rect x="90" y="195" width="20" height="10" fill="#d4af37" rx="2"/>
+                                <rect x="290" y="195" width="20" height="10" fill="#d4af37" rx="2"/>
+                                
+                                <!-- Diagonal markers -->
+                                <rect x="268" y="268" width="15" height="8" fill="#d4af37" rx="1" transform="rotate(45 275 272)"/>
+                                <rect x="117" y="117" width="15" height="8" fill="#d4af37" rx="1" transform="rotate(45 125 121)"/>
+                                <rect x="268" y="117" width="15" height="8" fill="#d4af37" rx="1" transform="rotate(-45 275 121)"/>
+                                <rect x="117" y="268" width="15" height="8" fill="#d4af37" rx="1" transform="rotate(-45 125 272)"/>
+                            </g>
+                            
+                            <!-- Watch Hands -->
+                            <line class="hour-hand hour-hand-1" x1="200" y1="200" x2="200" y2="140" stroke="#d4af37" stroke-width="7" stroke-linecap="round"/>
+                            <line class="minute-hand minute-hand-1" x1="200" y1="200" x2="200" y2="110" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                            <line class="second-hand second-hand-1" x1="200" y1="200" x2="200" y2="100" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            
+                            <!-- Center Circle with Depth -->
+                            <circle cx="200" cy="200" r="12" fill="#d4af37"/>
+                            <circle cx="200" cy="200" r="8" fill="#0a0a0a"/>
+                            <circle cx="200" cy="200" r="4" fill="#d4af37"/>
+                            
+                            <!-- Crown -->
+                            <g class="crown">
+                                <rect x="350" y="195" width="25" height="10" fill="#d4af37" rx="2"/>
+                                <circle cx="368" cy="200" r="6" fill="#d4af37"/>
+                                <circle cx="368" cy="200" r="3" fill="#0a0a0a"/>
+                            </g>
+                            
+                            <defs>
+                                <radialGradient id="blackGold">
+                                    <stop offset="0%" style="stop-color:#2a2a2a"/>
+                                    <stop offset="100%" style="stop-color:#0a0a0a"/>
+                                </radialGradient>
+                                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#d4af37"/>
+                                    <stop offset="100%" style="stop-color:#ffd700"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 - ROYAL AZURE -->
+            <div class="product-slide" data-color="#60a5fa">
+                <div class="product-content">
+                    <div class="product-number">02</div>
+                    <h3 class="product-name">ROYAL AZURE</h3>
+                    <p class="product-desc">Perpetual Calendar · Platinum 950 · Sapphire Crystal</p>
+                    <div class="product-price">$225,000</div>
+                    <button class="product-btn">Inquire Now</button>
+                </div>
+                <div class="product-image">
+                    <div class="watch-container">
+                        <div class="watch-bg-glow blue-glow"></div>
+                        <div class="watch-particles"></div>
+                        <svg class="watch-svg" viewBox="0 0 400 400">
+                            <!-- Outer Ring -->
+                            <circle class="watch-outer-ring" cx="200" cy="200" r="160" fill="none" stroke="url(#blueGradientOuter)" stroke-width="2" opacity="0.3"/>
+                            
+                            <!-- Rotating Bezel -->
+                            <g class="rotating-bezel">
+                                <circle cx="200" cy="200" r="150" fill="url(#blueGradient)" stroke="#60a5fa" stroke-width="3"/>
+                                <circle cx="200" cy="50" r="4" fill="#60a5fa"/>
+                                <circle cx="350" cy="200" r="4" fill="#60a5fa"/>
+                                <circle cx="200" cy="350" r="4" fill="#60a5fa"/>
+                                <circle cx="50" cy="200" r="4" fill="#60a5fa"/>
+                            </g>
+                            
+                            <!-- Inner Bezel -->
+                            <circle class="inner-glow" cx="200" cy="200" r="140" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.5"/>
+                            
+                            <!-- Dial -->
+                            <circle cx="200" cy="200" r="120" fill="#1e3a8a"/>
+                            
+                            <!-- Guilloché Pattern -->
+                            <g class="guilloche" opacity="0.2">
+                                <circle cx="200" cy="200" r="110" fill="none" stroke="#60a5fa" stroke-width="0.5"/>
+                                <circle cx="200" cy="200" r="100" fill="none" stroke="#60a5fa" stroke-width="0.5"/>
+                                <circle cx="200" cy="200" r="90" fill="none" stroke="#60a5fa" stroke-width="0.5"/>
+                            </g>
+                            
+                            <!-- Moon Phase Complication -->
+                            <g class="moon-phase">
+                                <circle cx="200" cy="260" r="28" fill="#0c1e3a" stroke="#60a5fa" stroke-width="2"/>
+                                <circle class="moon" cx="210" cy="255" r="22" fill="#f0f9ff"/>
+                                <circle cx="200" cy="255" r="22" fill="#1e3a8a"/>
+                            </g>
+                            
+                            <!-- Hour Markers -->
+                            <g class="hour-markers">
+                                <rect x="195" y="90" width="10" height="20" fill="#60a5fa" rx="2"/>
+                                <rect x="195" y="290" width="10" height="20" fill="#60a5fa" rx="2"/>
+                                <rect x="90" y="195" width="20" height="10" fill="#60a5fa" rx="2"/>
+                                <rect x="290" y="195" width="20" height="10" fill="#60a5fa" rx="2"/>
+                                <rect x="268" y="268" width="15" height="8" fill="#60a5fa" rx="1" transform="rotate(45 275 272)"/>
+                                <rect x="117" y="117" width="15" height="8" fill="#60a5fa" rx="1" transform="rotate(45 125 121)"/>
+                                <rect x="268" y="117" width="15" height="8" fill="#60a5fa" rx="1" transform="rotate(-45 275 121)"/>
+                                <rect x="117" y="268" width="15" height="8" fill="#60a5fa" rx="1" transform="rotate(-45 125 272)"/>
+                            </g>
+                            
+                            <!-- Watch Hands -->
+                            <line class="hour-hand hour-hand-2" x1="200" y1="200" x2="200" y2="140" stroke="#60a5fa" stroke-width="7" stroke-linecap="round"/>
+                            <line class="minute-hand minute-hand-2" x1="200" y1="200" x2="200" y2="110" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                            <line class="second-hand second-hand-2" x1="200" y1="200" x2="200" y2="100" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+                            
+                            <!-- Center -->
+                            <circle cx="200" cy="200" r="12" fill="#60a5fa"/>
+                            <circle cx="200" cy="200" r="8" fill="#1e3a8a"/>
+                            <circle cx="200" cy="200" r="4" fill="#60a5fa"/>
+                            
+                            <!-- Crown -->
+                            <g class="crown">
+                                <rect x="350" y="195" width="25" height="10" fill="#60a5fa" rx="2"/>
+                                <circle cx="368" cy="200" r="6" fill="#60a5fa"/>
+                                <circle cx="368" cy="200" r="3" fill="#1e3a8a"/>
+                            </g>
+                            
+                            <defs>
+                                <radialGradient id="blueGradient">
+                                    <stop offset="0%" style="stop-color:#3b82f6"/>
+                                    <stop offset="100%" style="stop-color:#1e3a8a"/>
+                                </radialGradient>
+                                <linearGradient id="blueGradientOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#60a5fa"/>
+                                    <stop offset="100%" style="stop-color:#3b82f6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 - ROSE MAJESTY -->
+            <div class="product-slide" data-color="#fda4af">
+                <div class="product-content">
+                    <div class="product-number">03</div>
+                    <h3 class="product-name">ROSE MAJESTY</h3>
+                    <p class="product-desc">Moon Phase · 18K Rose Gold · Diamond Bezel</p>
+                    <div class="product-price">$198,000</div>
+                    <button class="product-btn">Inquire Now</button>
+                </div>
+                <div class="product-image">
+                    <div class="watch-container">
+                        <div class="watch-bg-glow rose-glow"></div>
+                        <div class="watch-particles"></div>
+                        <svg class="watch-svg" viewBox="0 0 400 400">
+                            <!-- Outer Ring -->
+                            <circle class="watch-outer-ring" cx="200" cy="200" r="160" fill="none" stroke="url(#roseGradientOuter)" stroke-width="2" opacity="0.3"/>
+                            
+                            <!-- Rotating Bezel with Diamonds -->
+                            <g class="rotating-bezel">
+                                <circle cx="200" cy="200" r="150" fill="url(#roseGradient)" stroke="#fda4af" stroke-width="3"/>
+                                
+                                <!-- Diamond Markers -->
+                                <g class="diamonds">
+                                    <circle class="diamond" cx="200" cy="50" r="5" fill="#ffffff" opacity="0.9"/>
+                                    <circle class="diamond" cx="350" cy="200" r="5" fill="#ffffff" opacity="0.9"/>
+                                    <circle class="diamond" cx="200" cy="350" r="5" fill="#ffffff" opacity="0.9"/>
+                                    <circle class="diamond" cx="50" cy="200" r="5" fill="#ffffff" opacity="0.9"/>
+                                    <circle class="diamond" cx="275" cy="275" r="4" fill="#ffffff" opacity="0.8"/>
+                                    <circle class="diamond" cx="125" cy="125" r="4" fill="#ffffff" opacity="0.8"/>
+                                    <circle class="diamond" cx="275" cy="125" r="4" fill="#ffffff" opacity="0.8"/>
+                                    <circle class="diamond" cx="125" cy="275" r="4" fill="#ffffff" opacity="0.8"/>
+                                </g>
+                            </g>
+                            
+                            <!-- Inner Bezel -->
+                            <circle class="inner-glow" cx="200" cy="200" r="140" fill="none" stroke="#fda4af" stroke-width="1" opacity="0.5"/>
+                            
+                            <!-- Dial -->
+                            <circle cx="200" cy="200" r="120" fill="#4c0519"/>
+                            
+                            <!-- Guilloché Pattern -->
+                            <g class="guilloche" opacity="0.2">
+                                <circle cx="200" cy="200" r="110" fill="none" stroke="#fda4af" stroke-width="0.5"/>
+                                <circle cx="200" cy="200" r="100" fill="none" stroke="#fda4af" stroke-width="0.5"/>
+                                <circle cx="200" cy="200" r="90" fill="none" stroke="#fda4af" stroke-width="0.5"/>
+                            </g>
+                            
+                            <!-- Hour Markers -->
+                            <g class="hour-markers">
+                                <rect x="195" y="90" width="10" height="20" fill="#fda4af" rx="2"/>
+                                <rect x="195" y="290" width="10" height="20" fill="#fda4af" rx="2"/>
+                                <rect x="90" y="195" width="20" height="10" fill="#fda4af" rx="2"/>
+                                <rect x="290" y="195" width="20" height="10" fill="#fda4af" rx="2"/>
+                                <rect x="268" y="268" width="15" height="8" fill="#fda4af" rx="1" transform="rotate(45 275 272)"/>
+                                <rect x="117" y="117" width="15" height="8" fill="#fda4af" rx="1" transform="rotate(45 125 121)"/>
+                                <rect x="268" y="117" width="15" height="8" fill="#fda4af" rx="1" transform="rotate(-45 275 121)"/>
+                                <rect x="117" y="268" width="15" height="8" fill="#fda4af" rx="1" transform="rotate(-45 125 272)"/>
+                            </g>
+                            
+                            <!-- Watch Hands -->
+                            <line class="hour-hand hour-hand-3" x1="200" y1="200" x2="200" y2="140" stroke="#fda4af" stroke-width="7" stroke-linecap="round"/>
+                            <line class="minute-hand minute-hand-3" x1="200" y1="200" x2="200" y2="110" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                            <line class="second-hand second-hand-3" x1="200" y1="200" x2="200" y2="100" stroke="#fda4af" stroke-width="2" stroke-linecap="round"/>
+                            
+                            <!-- Center with Diamond -->
+                            <circle cx="200" cy="200" r="12" fill="#fda4af"/>
+                            <circle cx="200" cy="200" r="8" fill="#4c0519"/>
+                            <circle cx="200" cy="200" r="4" fill="#ffffff"/>
+                            
+                            <!-- Crown with Diamond -->
+                            <g class="crown">
+                                <rect x="350" y="195" width="25" height="10" fill="#fda4af" rx="2"/>
+                                <circle cx="368" cy="200" r="6" fill="#fda4af"/>
+                                <circle cx="368" cy="200" r="3" fill="#ffffff"/>
+                            </g>
+                            
+                            <defs>
+                                <radialGradient id="roseGradient">
+                                    <stop offset="0%" style="stop-color:#fb7185"/>
+                                    <stop offset="100%" style="stop-color:#9d174d"/>
+                                </radialGradient>
+                                <linearGradient id="roseGradientOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#fda4af"/>
+                                    <stop offset="100%" style="stop-color:#fb7185"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 - EMERALD SOVEREIGN -->
+            <div class="product-slide" data-color="#34d399">
+                <div class="product-content">
+                    <div class="product-number">04</div>
+                    <h3 class="product-name">EMERALD SOVEREIGN</h3>
+                    <p class="product-desc">Chronograph · White Gold · Limited Edition</p>
+                    <div class="product-price">$165,000</div>
+                    <button class="product-btn">Inquire Now</button>
+                </div>
+                <div class="product-image">
+                    <div class="watch-container">
+                        <div class="watch-bg-glow emerald-glow"></div>
+                        <div class="watch-particles"></div>
+                        <svg class="watch-svg" viewBox="0 0 400 400">
+                            <!-- Outer Ring -->
+                            <circle class="watch-outer-ring" cx="200" cy="200" r="160" fill="none" stroke="url(#emeraldGradientOuter)" stroke-width="2" opacity="0.3"/>
+                            
+                            <!-- Rotating Bezel -->
+                            <g class="rotating-bezel">
+                                <circle cx="200" cy="200" r="150" fill="url(#emeraldGradient)" stroke="#34d399" stroke-width="3"/>
+                                <circle cx="200" cy="50" r="4" fill="#34d399"/>
+                                <circle cx="350" cy="200" r="4" fill="#34d399"/>
+                                <circle cx="200" cy="350" r="4" fill="#34d399"/>
+                                <circle cx="50" cy="200" r="4" fill="#34d399"/>
+                            </g>
+                            
+                            <!-- Inner Bezel -->
+                            <circle class="inner-glow" cx="200" cy="200" r="140" fill="none" stroke="#10b981" stroke-width="1" opacity="0.5"/>
+                            
+                            <!-- Dial -->
+                            <circle cx="200" cy="200" r="120" fill="#022c22"/>
+                            
+                            <!-- Guilloché Pattern -->
+                            <g class="guilloche" opacity="0.2">
+                                <circle cx="200" cy="200" r="110" fill="none" stroke="#34d399" stroke-width="0.5"/>
+                                <circle cx="200" cy="200" r="100" fill="none" stroke="#34d399" stroke-width="0.5"/>
+                                <circle cx="200" cy="200" r="90" fill="none" stroke="#34d399" stroke-width="0.5"/>
+                            </g>
+                            
+                            <!-- Chronograph Sub-dials -->
+                            <g class="subdials">
+                                <circle cx="150" cy="200" r="25" fill="none" stroke="#34d399" stroke-width="1.5"/>
+                                <line class="subdial-hand-1" x1="150" y1="200" x2="150" y2="185" stroke="#34d399" stroke-width="1.5"/>
+                                
+                                <circle cx="250" cy="200" r="25" fill="none" stroke="#34d399" stroke-width="1.5"/>
+                                <line class="subdial-hand-2" x1="250" y1="200" x2="265" y2="200" stroke="#34d399" stroke-width="1.5"/>
+                                
+                                <circle cx="200" cy="270" r="25" fill="none" stroke="#34d399" stroke-width="1.5"/>
+                                <line class="subdial-hand-3" x1="200" y1="270" x2="210" y2="260" stroke="#34d399" stroke-width="1.5"/>
+                            </g>
+                            
+                            <!-- Hour Markers -->
+                            <g class="hour-markers">
+                                <rect x="195" y="90" width="10" height="20" fill="#34d399" rx="2"/>
+                                <rect x="195" y="290" width="10" height="20" fill="#34d399" rx="2"/>
+                                <rect x="90" y="195" width="20" height="10" fill="#34d399" rx="2"/>
+                                <rect x="290" y="195" width="20" height="10" fill="#34d399" rx="2"/>
+                                <rect x="268" y="268" width="15" height="8" fill="#34d399" rx="1" transform="rotate(45 275 272)"/>
+                                <rect x="117" y="117" width="15" height="8" fill="#34d399" rx="1" transform="rotate(45 125 121)"/>
+                                <rect x="268" y="117" width="15" height="8" fill="#34d399" rx="1" transform="rotate(-45 275 121)"/>
+                                <rect x="117" y="268" width="15" height="8" fill="#34d399" rx="1" transform="rotate(-45 125 272)"/>
+                            </g>
+                            
+                            <!-- Watch Hands -->
+                            <line class="hour-hand hour-hand-4" x1="200" y1="200" x2="200" y2="140" stroke="#34d399" stroke-width="7" stroke-linecap="round"/>
+                            <line class="minute-hand minute-hand-4" x1="200" y1="200" x2="200" y2="110" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                            <line class="second-hand second-hand-4" x1="200" y1="200" x2="200" y2="100" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                            
+                            <!-- Center -->
+                            <circle cx="200" cy="200" r="12" fill="#34d399"/>
+                            <circle cx="200" cy="200" r="8" fill="#022c22"/>
+                            <circle cx="200" cy="200" r="4" fill="#34d399"/>
+                            
+                            <!-- Crown and Pushers -->
+                            <g class="crown">
+                                <rect x="350" y="195" width="25" height="10" fill="#34d399" rx="2"/>
+                                <circle cx="368" cy="200" r="6" fill="#34d399"/>
+                                <rect x="350" y="165" width="20" height="8" fill="#34d399" rx="2"/>
+                                <rect x="350" y="227" width="20" height="8" fill="#34d399" rx="2"/>
+                            </g>
+                            
+                            <defs>
+                                <radialGradient id="emeraldGradient">
+                                    <stop offset="0%" style="stop-color:#10b981"/>
+                                    <stop offset="100%" style="stop-color:#065f46"/>
+                                </radialGradient>
+                                <linearGradient id="emeraldGradientOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#34d399"/>
+                                    <stop offset="100%" style="stop-color:#10b981"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Split Screen Reveal -->
+    <section class="split-reveal">
+        <div class="split-left">
+            <div class="mechanism-container">
+                <svg class="mechanism-svg" viewBox="0 0 600 800">
+                    <!-- Main Movement Plate -->
+                    <rect x="100" y="150" width="400" height="500" fill="#1a1a1a" stroke="#d4af37" stroke-width="2" rx="10"/>
+                    
+                    <!-- Balance Wheel (Center) -->
+                    <circle cx="300" cy="300" r="80" fill="none" stroke="#d4af37" stroke-width="3"/>
+                    <circle cx="300" cy="300" r="70" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.5"/>
+                    <circle cx="300" cy="300" r="60" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.3"/>
+                    
+                    <!-- Balance Wheel Spokes -->
+                    <line x1="300" y1="300" x2="380" y2="300" stroke="#d4af37" stroke-width="2"/>
+                    <line x1="300" y1="300" x2="220" y2="300" stroke="#d4af37" stroke-width="2"/>
+                    <line x1="300" y1="300" x2="300" y2="220" stroke="#d4af37" stroke-width="2"/>
+                    <line x1="300" y1="300" x2="300" y2="380" stroke="#d4af37" stroke-width="2"/>
+                    
+                    <!-- Center Jewel -->
+                    <circle cx="300" cy="300" r="15" fill="#d4af37"/>
+                    <circle cx="300" cy="300" r="10" fill="#dc2626"/>
+                    
+                    <!-- Gears -->
+                    <g class="gear gear-1">
+                        <circle cx="200" cy="450" r="50" fill="none" stroke="#d4af37" stroke-width="2"/>
+                        <circle cx="200" cy="450" r="5" fill="#d4af37"/>
+                        <circle cx="200" cy="400" r="5" fill="#d4af37"/>
+                        <circle cx="250" cy="450" r="5" fill="#d4af37"/>
+                        <circle cx="200" cy="500" r="5" fill="#d4af37"/>
+                        <circle cx="150" cy="450" r="5" fill="#d4af37"/>
+                    </g>
+                    
+                    <g class="gear gear-2">
+                        <circle cx="400" cy="450" r="50" fill="none" stroke="#d4af37" stroke-width="2"/>
+                        <circle cx="400" cy="450" r="5" fill="#d4af37"/>
+                        <circle cx="400" cy="400" r="5" fill="#d4af37"/>
+                        <circle cx="450" cy="450" r="5" fill="#d4af37"/>
+                        <circle cx="400" cy="500" r="5" fill="#d4af37"/>
+                        <circle cx="350" cy="450" r="5" fill="#d4af37"/>
+                    </g>
+                    
+                    <!-- Mainspring Barrel -->
+                    <circle cx="300" cy="550" r="40" fill="none" stroke="#d4af37" stroke-width="2"/>
+                    <circle cx="300" cy="550" r="30" fill="none" stroke="#d4af37" stroke-width="1"/>
+                    <circle cx="300" cy="550" r="20" fill="none" stroke="#d4af37" stroke-width="1"/>
+                    <circle cx="300" cy="550" r="8" fill="#d4af37"/>
+                    
+                    <!-- Escape Wheel -->
+                    <g class="escape-wheel">
+                        <circle cx="300" cy="200" r="35" fill="none" stroke="#d4af37" stroke-width="2"/>
+                        <path d="M 300 165 L 310 175 L 290 175 Z" fill="#d4af37"/>
+                        <path d="M 335 200 L 325 210 L 325 190 Z" fill="#d4af37"/>
+                        <path d="M 300 235 L 310 225 L 290 225 Z" fill="#d4af37"/>
+                        <path d="M 265 200 L 275 210 L 275 190 Z" fill="#d4af37"/>
+                    </g>
+                    
+                    <!-- Jewels -->
+                    <circle cx="200" cy="300" r="8" fill="#dc2626" opacity="0.8"/>
+                    <circle cx="400" cy="300" r="8" fill="#dc2626" opacity="0.8"/>
+                    <circle cx="300" cy="450" r="8" fill="#dc2626" opacity="0.8"/>
+                    
+                    <!-- Bridge Screws -->
+                    <circle cx="130" cy="180" r="6" fill="#d4af37"/>
+                    <circle cx="470" cy="180" r="6" fill="#d4af37"/>
+                    <circle cx="130" cy="620" r="6" fill="#d4af37"/>
+                    <circle cx="470" cy="620" r="6" fill="#d4af37"/>
+                    
+                    <!-- Decorative Engraving Lines -->
+                    <line x1="120" y1="250" x2="180" y2="250" stroke="#d4af37" stroke-width="1" opacity="0.3"/>
+                    <line x1="120" y1="260" x2="180" y2="260" stroke="#d4af37" stroke-width="1" opacity="0.3"/>
+                    <line x1="420" y1="250" x2="480" y2="250" stroke="#d4af37" stroke-width="1" opacity="0.3"/>
+                    <line x1="420" y1="260" x2="480" y2="260" stroke="#d4af37" stroke-width="1" opacity="0.3"/>
+                </svg>
+            </div>
+        </div>
+        <div class="split-right">
+            <div class="split-content">
+                <h2 class="split-title">MASTERPIECE IN MOTION</h2>
+                <p class="split-text">Every component is hand-finished to microscopic precision. Our tourbillon movements contain over 300 individual parts, each crafted to tolerances of 1/100th of a millimeter.</p>
+                <div class="split-stats">
+                    <div class="stat">
+                        <span class="stat-num" data-count="300">0</span>
+                        <span class="stat-label">Components</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" data-count="500">0</span>
+                        <span class="stat-label">Hours Crafting</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" data-count="134">0</span>
+                        <span class="stat-label">Years Heritage</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Cards Grid -->
+    <section class="floating-cards">
+        <h2 class="section-heading">ICONIC FEATURES</h2>
+        <div class="cards-grid">
+            
+            <div class="float-card">
+                <div class="card-hover-effect"></div>
+                <div class="card-icon">⌚</div>
+                <h3 class="card-title">Swiss Movement</h3>
+                <p class="card-text">In-house caliber with 72-hour power reserve and anti-magnetic protection</p>
+            </div>
+
+            <div class="float-card">
+                <div class="card-hover-effect"></div>
+                <div class="card-icon">💎</div>
+                <h3 class="card-title">Precious Materials</h3>
+                <p class="card-text">18K gold, platinum 950, and hand-selected diamonds of VVS clarity</p>
+            </div>
+
+            <div class="float-card">
+                <div class="card-hover-effect"></div>
+                <div class="card-icon">🔬</div>
+                <h3 class="card-title">Microscopic Detail</h3>
+                <p class="card-text">Hand-engraved bridges and côtes de Genève finishing throughout</p>
+            </div>
+
+            <div class="float-card">
+                <div class="card-hover-effect"></div>
+                <div class="card-icon">🌊</div>
+                <h3 class="card-title">Water Resistance</h3>
+                <p class="card-text">Tested to 100 meters with triple-sealed crown system</p>
+            </div>
+
+            <div class="float-card">
+                <div class="card-hover-effect"></div>
+                <div class="card-icon">🔒</div>
+                <h3 class="card-title">Lifetime Warranty</h3>
+                <p class="card-text">Comprehensive coverage with complimentary annual servicing</p>
+            </div>
+
+            <div class="float-card">
+                <div class="card-hover-effect"></div>
+                <div class="card-icon">✨</div>
+                <h3 class="card-title">Limited Production</h3>
+                <p class="card-text">Only 50 pieces per model, ensuring absolute exclusivity</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section class="testimonials">
+        <h2 class="section-heading">DISTINGUISHED CLIENTS</h2>
+        <div class="testimonials-track">
+            <div class="testimonial">
+                <p class="testimonial-text">"An absolute masterpiece of horology. The attention to detail is simply unparalleled."</p>
+                <p class="testimonial-author">— James Wellington, Collector</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"The finest timepiece I have ever owned. True Swiss excellence."</p>
+                <p class="testimonial-author">— Alexandra Chen, Entrepreneur</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Luxe Noir represents the pinnacle of luxury watchmaking."</p>
+                <p class="testimonial-author">— Marcus Rothschild, Investor</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">SCHEDULE YOUR PRIVATE VIEWING</h2>
+            <p class="cta-text">Experience our collection in our exclusive boutiques worldwide</p>
+            <button class="cta-button">Book Appointment</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">LUXE NOIR</div>
+            <div class="footer-links">
+                <a href="#">Geneva</a>
+                <a href="#">Paris</a>
+                <a href="#">New York</a>
+                <a href="#">Tokyo</a>
+                <a href="#">Dubai</a>
+            </div>
+            <p class="footer-copy">© 2024 Luxe Noir. Swiss Made Excellence.</p>
+        </div>
+    </footer>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
