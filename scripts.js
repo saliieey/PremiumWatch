@@ -2,6 +2,88 @@
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 // ==========================================
+// MOBILE MENU TOGGLE
+// ==========================================
+const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+const mobileMenu = document.querySelector('.mobile-menu');
+const mobileNavItems = document.querySelectorAll('.mobile-nav-item, .mobile-nav-cta');
+
+if (mobileMenuToggle && mobileMenu) {
+    mobileMenuToggle.addEventListener('click', () => {
+        mobileMenuToggle.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        
+        if (mobileMenu.classList.contains('active')) {
+            // Show menu first
+            mobileMenu.style.display = 'flex';
+            // Ensure menu items are visible
+            mobileNavItems.forEach(item => {
+                gsap.set(item, { opacity: 1, visibility: 'visible', display: 'block' });
+            });
+            // Then animate
+            gsap.fromTo(mobileMenu, 
+                { opacity: 0 },
+                { opacity: 1, duration: 0.3, ease: 'power2.out' }
+            );
+            gsap.from(mobileNavItems, {
+                opacity: 0,
+                y: 20,
+                stagger: 0.1,
+                duration: 0.5,
+                ease: 'power3.out',
+                delay: 0.2
+            });
+            document.body.style.overflow = 'hidden';
+        } else {
+            gsap.to(mobileMenu, {
+                opacity: 0,
+                duration: 0.3,
+                ease: 'power2.in',
+                onComplete: () => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenu.style.display = 'none';
+                }
+            });
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // Close menu when clicking nav items
+    mobileNavItems.forEach(item => {
+        item.addEventListener('click', () => {
+            mobileMenuToggle.classList.remove('active');
+            gsap.to(mobileMenu, {
+                opacity: 0,
+                duration: 0.3,
+                ease: 'power2.in',
+                onComplete: () => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenu.style.display = 'none';
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+    });
+    
+    // Close menu on outside click
+    mobileMenu.addEventListener('click', (e) => {
+        if (e.target === mobileMenu) {
+            mobileMenuToggle.classList.remove('active');
+            gsap.to(mobileMenu, {
+                opacity: 0,
+                duration: 0.3,
+                ease: 'power2.in',
+                onComplete: () => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenu.style.display = 'none';
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+    });
+}
+
+// ==========================================
 // CUSTOM CURSOR WITH MAGNETIC EFFECT
 // ==========================================
 const cursor = document.querySelector('.cursor');
@@ -449,21 +531,37 @@ function statementReveal() {
 function horizontalProductScroll() {
     const productsWrapper = document.querySelector('.products-wrapper');
     const productSlides = gsap.utils.toArray('.product-slide');
+    const isMobile = window.innerWidth <= 768;
     
-    // Horizontal scroll
-    gsap.to(productsWrapper, {
-        x: () => -(productsWrapper.scrollWidth - window.innerWidth),
-        ease: 'none',
-        scrollTrigger: {
+    // Only apply horizontal scroll on desktop
+    if (!isMobile) {
+        // Horizontal scroll
+        gsap.to(productsWrapper, {
+            x: () => -(productsWrapper.scrollWidth - window.innerWidth),
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.products-horizontal',
+                start: 'top top',
+                end: () => '+=' + productsWrapper.scrollWidth,
+                scrub: 1,
+                pin: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true
+            }
+        });
+    } else {
+        // On mobile, remove horizontal scroll and let it flow naturally
+        // Reset any transforms that might have been applied
+        gsap.set(productsWrapper, { x: 0 });
+        
+        ScrollTrigger.create({
             trigger: '.products-horizontal',
             start: 'top top',
-            end: () => '+=' + productsWrapper.scrollWidth,
-            scrub: 1,
-            pin: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true
-        }
-    });
+            onEnter: () => {
+                // Just trigger animations, no pinning
+            }
+        });
+    }
     
     // Animate each product with enhanced effects
     productSlides.forEach((slide, i) => {
@@ -475,14 +573,21 @@ function horizontalProductScroll() {
         const productPrice = slide.querySelector('.product-price');
         const productBtn = slide.querySelector('.product-btn');
         
+        const isMobile = window.innerWidth <= 768;
+        const scrollTriggerConfig = isMobile ? {
+            trigger: slide,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse'
+        } : {
+            trigger: slide,
+            containerAnimation: gsap.getProperty(productsWrapper, 'x'),
+            start: 'left 80%',
+            end: 'left 20%',
+            toggleActions: 'play none none reverse'
+        };
+        
         const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: slide,
-                containerAnimation: gsap.getProperty(productsWrapper, 'x'),
-                start: 'left 80%',
-                end: 'left 20%',
-                toggleActions: 'play none none reverse'
-            }
+            scrollTrigger: scrollTriggerConfig
         });
         
         tl.from(productNumber, {
@@ -513,13 +618,19 @@ function horizontalProductScroll() {
         }, '-=0.4');
         
         // Watch entrance animation
+        const watchScrollTrigger = isMobile ? {
+            trigger: slide,
+            start: 'top 70%',
+            toggleActions: 'play none none reverse'
+        } : {
+            trigger: slide,
+            containerAnimation: gsap.getProperty(productsWrapper, 'x'),
+            start: 'left 70%',
+            toggleActions: 'play none none reverse'
+        };
+        
         gsap.from(watchContainer, {
-            scrollTrigger: {
-                trigger: slide,
-                containerAnimation: gsap.getProperty(productsWrapper, 'x'),
-                start: 'left 70%',
-                toggleActions: 'play none none reverse'
-            },
+            scrollTrigger: watchScrollTrigger,
             opacity: 0,
             scale: 0.3,
             rotation: 180,
@@ -675,85 +786,100 @@ function splitScreenReveal() {
 // ==========================================
 function floatingCardsAnimation() {
     const cards = gsap.utils.toArray('.float-card');
+    const floatingCardsSection = document.querySelector('.floating-cards');
     
-    gsap.from('.floating-cards .section-heading', {
-        scrollTrigger: {
-            trigger: '.floating-cards',
-            start: 'top 70%',
-            toggleActions: 'play none none reverse'
-        },
-        opacity: 0,
-        y: 50,
-        scale: 0.8,
-        duration: 1,
-        ease: 'back.out(1.7)'
+    // Ensure all cards are visible by default
+    cards.forEach(card => {
+        gsap.set(card, { opacity: 1, visibility: 'visible', y: 0 });
+        const icon = card.querySelector('.card-icon');
+        const title = card.querySelector('.card-title');
+        const text = card.querySelector('.card-text');
+        if (icon) gsap.set(icon, { opacity: 1, scale: 1 });
+        if (title) gsap.set(title, { opacity: 1, y: 0 });
+        if (text) gsap.set(text, { opacity: 1, y: 0 });
     });
     
+    // Professional heading animation - clean and fast
+    const heading = document.querySelector('.floating-cards .section-heading');
+    if (heading) {
+        gsap.set(heading, { opacity: 1, visibility: 'visible', y: 0 });
+        gsap.from(heading, {
+            scrollTrigger: {
+                trigger: floatingCardsSection,
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 0,
+            y: 20,
+            duration: 0.5,
+            ease: 'power2.out',
+            immediateRender: false
+        });
+    }
+    
+    // Fast, staggered card animations with impressive effects
     cards.forEach((card, i) => {
-        gsap.from(card, {
+        const icon = card.querySelector('.card-icon');
+        const title = card.querySelector('.card-title');
+        const text = card.querySelector('.card-text');
+        
+        const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: card,
                 start: 'top 85%',
                 toggleActions: 'play none none reverse'
             },
+            immediateRender: false
+        });
+        
+        // Professional card entrance - clean and smooth
+        tl.from(card, {
             opacity: 0,
-            y: 150,
-            rotationX: -45,
+            y: 40,
+            duration: 0.6,
+            ease: 'power2.out'
+        })
+        // Icon - professional fade and scale
+        .from(icon, {
+            opacity: 0,
             scale: 0.8,
-            duration: 1.2,
-            delay: i * 0.1,
-            ease: 'power4.out'
-        });
+            duration: 0.5,
+            ease: 'power2.out'
+        }, '-=0.4')
+        // Title - smooth fade in
+        .from(title, {
+            opacity: 0,
+            y: 15,
+            duration: 0.4,
+            ease: 'power2.out'
+        }, '-=0.3')
+        // Text - clean fade in
+        .from(text, {
+            opacity: 0,
+            y: 10,
+            duration: 0.4,
+            ease: 'power2.out'
+        }, '-=0.3');
         
-        // Advanced 3D hover effect with depth
-        let targetRotateX = 0, targetRotateY = 0;
-        let currentRotateX = 0, currentRotateY = 0;
-        
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            targetRotateX = (y - centerY) / 15;
-            targetRotateY = (centerX - x) / 15;
-        });
-        
-        gsap.ticker.add(() => {
-            if (card.matches(':hover')) {
-                currentRotateX += (targetRotateX - currentRotateX) * 0.1;
-                currentRotateY += (targetRotateY - currentRotateY) * 0.1;
-                
-                gsap.set(card, {
-                    rotationX: -currentRotateX,
-                    rotationY: currentRotateY,
-                    transformPerspective: 1000
-                });
-            }
+        // Clean, smooth hover effect - no complex 3D
+        card.addEventListener('mouseenter', () => {
+            gsap.to(card, {
+                scale: 1.02,
+                duration: 0.3,
+                ease: 'power2.out'
+            });
         });
         
         card.addEventListener('mouseleave', () => {
             gsap.to(card, {
-                rotationX: 0,
-                rotationY: 0,
-                duration: 1,
-                ease: 'elastic.out(1, 0.5)'
+                scale: 1,
+                duration: 0.3,
+                ease: 'power2.out'
             });
-            targetRotateX = 0;
-            targetRotateY = 0;
         });
         
-        // Floating animation
-        gsap.to(card, {
-            y: Math.random() * 20 - 10,
-            duration: Math.random() * 2 + 2,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-            delay: i * 0.2
-        });
+        // Professional hover-only effect - clean and simple
+        // No floating, no scroll-based animations - just smooth hover
     });
 }
 
@@ -1163,6 +1289,12 @@ window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
         ScrollTrigger.refresh();
+        // Close mobile menu on resize to desktop
+        if (window.innerWidth > 768 && mobileMenu && mobileMenu.classList.contains('active')) {
+            mobileMenuToggle.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
     }, 250);
 });
 
